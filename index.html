@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>港硕校招对照表</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAFAF5;
+    --bg-card: #FFFFFF;
+    --text: #3D3D3D;
+    --text-dim: #8A8A82;
+    --accent: #5C6B8A;
+    --accent-soft: #E8EBF2;
+    --line: #D4D0C8;
+    --danger: #B85C5C;
+    --ok: #6B8F71;
+    --warn: #C49A3C;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(60, 55, 45, 0.06);
+  }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 250, 245, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+  }
+
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .save-hint {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.primary:hover { opacity: 0.9; }
+  button.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.tabs { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
+    nav.tabs a { flex: 1 1 auto; text-align: center; min-width: 80px; }
+  }
+
+  nav.tabs {
+    position: sticky;
+    top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  nav.tabs a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav.tabs a:hover, nav.tabs a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--line);
+  }
+
+  main { min-width: 0; }
+
+  section.panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  section.panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card h3 {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin: 16px 0 8px;
+    font-weight: 500;
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--accent-soft);
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+
+  .note strong { color: var(--text); }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 14px;
+    background: #F7F8FA;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  textarea,
+  select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #FDFDFB;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  textarea { min-height: 72px; resize: vertical; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 8px 0;
+  }
+
+  .check-item, .todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .check-item input, .todo-item input { width: auto; margin-top: 4px; flex-shrink: 0; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #F3F2EE;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  table input[type="text"],
+  table textarea {
+    margin: 0;
+    font-size: 12px;
+    padding: 6px 8px;
+    min-width: 80px;
+  }
+
+  table textarea { min-height: 36px; }
+
+  .sample { color: var(--text-dim); font-size: 12px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tag.red { background: #F5E8E8; color: var(--danger); }
+  .tag.green { background: #E8F0E9; color: var(--ok); }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .links a {
+    color: var(--accent);
+    font-size: 13px;
+    word-break: break-all;
+  }
+
+  .row-actions { margin-top: 8px; }
+
+  input[type="file"] { display: none; }
+
+  .questions-copy {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    background: #F7F6F2;
+    padding: 14px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1>港硕校招对照表</h1>
+      <div class="save-hint" id="saveHint">自动保存到本机浏览器</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="exportBtn">导出 JSON</button>
+      <button type="button" id="importBtn">导入 JSON</button>
+      <input type="file" id="importFile" accept="application/json">
+      <button type="button" class="danger" id="clearBtn">清空数据</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="tabs" id="navTabs">
+    <a href="#overview" class="active" data-tab="overview">总览</a>
+    <a href="#grad" data-tab="grad">毕业月份</a>
+    <a href="#bigtech" data-tab="bigtech">互联网大厂</a>
+    <a href="#hci" data-tab="hci">HCI / 产品</a>
+    <a href="#other" data-tab="other">其他行业</a>
+    <a href="#todo" data-tab="todo">行动清单</a>
+    <a href="#alumni" data-tab="alumni">问人记录</a>
+    <a href="#roi" data-tab="roi">ROI 粗算</a>
+    <a href="#apply" data-tab="apply">投递记录</a>
+    <a href="#links" data-tab="links">链接</a>
+  </nav>
+
+  <main id="mainContent">
+
+    <section class="panel active" id="panel-overview">
+      <div class="card">
+        <h2>使用说明</h2>
+        <div class="note">
+          <strong>范例区间</strong>来自近年大厂常见 JD，不能当 2028 届铁律。2027 年秋招开启时，请抄录到「当年 JD」列。<br>
+          <strong>社保红线：</strong>硕士毕业日起 2 年内，国内职工社保尽量零记录。<br>
+          内容自动保存在本机 <code>localStorage</code>，换设备请用导出/导入。
+        </div>
+        <div class="callout">
+          <strong>口诀：</strong>空档年练能力，入学当月就投，不是毕业后再投。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>总时间轴 <span class="tag">2027.9 入学</span></h2>
+        <div id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-grad">
+      <div class="card">
+        <h2>毕业月份 × 届别</h2>
+        <div class="grid-3">
+          <div>
+            <label>目标校</label>
+            <input type="text" data-field="targetSchool" placeholder="如 HKUST">
+          </div>
+          <div>
+            <label>专业</label>
+            <input type="text" data-field="targetMajor" placeholder="如 HCI / CS">
+          </div>
+          <div>
+            <label>计划毕业月</label>
+            <input type="text" data-field="plannedGradMonth" placeholder="如 2028.7">
+          </div>
+        </div>
+        <div class="check-group" id="gradMonthChecks"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>毕业月份</th><th>大概率届别</th><th>校招批次</th><th>策略</th></tr>
+            </thead>
+            <tbody id="gradTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-bigtech">
+      <div class="card">
+        <h2>互联网大厂对照</h2>
+        <p class="note">「近年范例」对应 2024 届常见区间。投 2028 届时以 2027 年发布的官方 JD 为准。</p>
+        <div class="table-wrap">
+          <table id="bigtechTable">
+            <thead>
+              <tr>
+                <th>公司</th><th>目标岗位</th><th>范例区间</th><th>届别</th>
+                <th>当年 JD（你填）</th><th>毕业月</th>
+                <th>2028届</th><th>2029届</th><th>入口/备注</th>
+              </tr>
+            </thead>
+            <tbody id="bigtechBody"></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="addBigtechRow">+ 添加公司</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-hci">
+      <div class="card">
+        <h2>HCI / 产品 / 用研</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>公司</th><th>岗位</th><th>当年 JD</th><th>HCI 背景</th>
+                <th>作品集</th><th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="hciBody"></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="addHciRow">+ 添加一行</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-other">
+      <div class="card">
+        <h2>非互联网（若考虑）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>类型</th><th>公司</th><th>友好度</th><th>毕业时间</th><th>JD 要点</th><th>投否</th></tr>
+            </thead>
+            <tbody id="otherBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-todo">
+      <div class="card">
+        <h2>空档年 2026.7 — 2027.8</h2>
+        <div id="todoGap"></div>
+        <div class="grid-2" style="margin-top:12px">
+          <div>
+            <label>语言考试日期</label>
+            <input type="text" data-field="langDate">
+          </div>
+          <div>
+            <label>语言分数</label>
+            <input type="text" data-field="langScore">
+          </div>
+          <div>
+            <label>刷题连续天数</label>
+            <input type="text" data-field="leetcodeDays" placeholder="目标 ≥90">
+          </div>
+          <div>
+            <label>贷款 / 担保</label>
+            <input type="text" data-field="loanInfo">
+          </div>
+          <div>
+            <label>项目 1</label>
+            <input type="text" data-field="project1">
+          </div>
+          <div>
+            <label>项目 2</label>
+            <input type="text" data-field="project2">
+          </div>
+          <div>
+            <label>推荐信联系人</label>
+            <input type="text" data-field="referees">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>入学后 2027.9 — 2028.8</h2>
+        <div id="todoSchool"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-alumni">
+      <div class="card">
+        <h2>问人问题单</h2>
+        <div class="questions-copy" id="questionsText"></div>
+        <button type="button" id="copyQuestions">复制问题单</button>
+        <h3 style="margin-top:20px">记录区</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>受访者</th><th>毕业月</th><th>公司/岗</th><th>入职时间</th><th>关键建议</th><th></th></tr>
+            </thead>
+            <tbody id="alumniBody"></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="addAlumniRow">+ 添加受访者</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-roi">
+      <div class="card">
+        <h2>ROI 粗算</h2>
+        <div class="table-wrap">
+          <table id="roiTable">
+            <thead>
+              <tr><th>项目</th><th>保守</th><th>中性</th><th>最坏</th></tr>
+            </thead>
+            <tbody id="roiBody"></tbody>
+          </table>
+        </div>
+        <label>底线句（必填）</label>
+        <textarea data-field="bottomLine" placeholder="若 2028 秋招后仍无满意 offer，我接受 ___，不接受 ___。"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-apply">
+      <div class="card">
+        <h2>每日投递记录</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>日期</th><th>公司</th><th>岗位</th><th>届别</th><th>毕业月填报</th><th>进度</th><th>下次动作</th><th></th></tr>
+            </thead>
+            <tbody id="applyBody"></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="primary" id="addApplyRow">+ 添加投递</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-links">
+      <div class="card links">
+        <h2>关键链接</h2>
+        <p><a href="https://zwfw.cscse.edu.cn/" target="_blank" rel="noopener">留服学历认证</a></p>
+        <p><a href="https://www.hrss.gov.cn/" target="_blank" rel="noopener">社保自查 · 国家社会保险公共服务平台</a></p>
+        <p><a href="https://jobs.bytedance.com/campus" target="_blank" rel="noopener">字节跳动校招</a></p>
+        <p><a href="https://join.qq.com/" target="_blank" rel="noopener">腾讯校招</a></p>
+        <p><a href="https://talent.alibaba.com/campus" target="_blank" rel="noopener">阿里巴巴校招</a></p>
+      </div>
+      <div class="card">
+        <h2>一句话提醒</h2>
+        <p class="callout">港硕给你的是「2028 届（及可能 2029 届）校招投递资格」；能不能进，取决于空档年和入学后那 12 个月你有没有当全职求职来做。</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'hkCampusTracker_v1';
+
+const DEFAULTS = {
+  fields: {
+    targetSchool: '',
+    targetMajor: '',
+    plannedGradMonth: '',
+    langDate: '',
+    langScore: '',
+    leetcodeDays: '',
+    loanInfo: '',
+    project1: '',
+    project2: '',
+    referees: '',
+    bottomLine: ''
+  },
+  gradMonths: { m7: false, m10: false, m11: false, other: '' },
+  todosGap: {
+    schools: false, lang: false, leetcode: false, p1: false, p2: false,
+    refs: false, loan: false, alumni: false
+  },
+  todosSchool: {
+    resume: false, autumn: false, winter: false, spring: false,
+    cert: false, offer: false
+  },
+  bigtech: [
+    { company: '字节跳动', role: '', sample: '2023.9 — 2024.8', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: 'jobs.bytedance.com · 区间偏窄' },
+    { company: '腾讯', role: '', sample: '2023.1 — 2024.12', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: 'join.qq.com · 对留学生较宽' },
+    { company: '阿里巴巴', role: '', sample: '2023.11 — 2024.10', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: 'talent.alibaba.com' },
+    { company: '快手', role: '', sample: '同阿里类似', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: '百度', role: '', sample: '2023.9 — 2024.8', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: '京东', role: '', sample: '2023.10 — 2024.9', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '晚毕业友好' },
+    { company: '华为', role: '', sample: '2023.1 — 2024.12', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '宽；部分岗卡专业' },
+    { company: '小米', role: '', sample: '2023.7 — 2024.12', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: 'B 站', role: '', sample: '2023.9 — 2024.8', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: '网易', role: '', sample: '2023.9 — 2024.8', cohort: '2024 届', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: '美团', role: '', sample: '投递前查 JD', cohort: '', jd: '', gradMonth: '', y28: false, y29: false, note: '' },
+    { company: '拼多多', role: '', sample: '投递前查 JD', cohort: '', jd: '', gradMonth: '', y28: false, y29: false, note: '' }
+  ],
+  hci: [
+    { company: '腾讯', role: '交互 / 用研 / 产品', jd: '', hci: '', portfolio: '', status: '未投' },
+    { company: '字节', role: 'UX / 产品', jd: '', hci: '', portfolio: '', status: '未投' },
+    { company: '阿里', role: '交互 / 用研', jd: '', hci: '', portfolio: '', status: '未投' }
+  ],
+  other: [
+    { type: '四大 / 咨询', company: '普华 / 德勤等', friendly: '较宽 1–2 年', strict: '中', jd: '', apply: false },
+    { type: '银行 / 金融', company: '', friendly: '中', strict: '常偏严', jd: '', apply: false },
+    { type: '央国企', company: '', friendly: '中', strict: '常卡 7 月前毕业+认证', jd: '', apply: false },
+    { type: '考公考编', company: '', friendly: '另算', strict: '认证时间硬性', jd: '', apply: false }
+  ],
+  alumni: [
+    { name: '大可', grad: '', job: '', start: '', tip: '' },
+    { name: '校友 1', grad: '', job: '', start: '', tip: '' },
+    { name: '校友 2', grad: '', job: '', start: '', tip: '' }
+  ],
+  roi: {
+    cost: ['25 万', '28 万', '32 万'],
+    loan: ['', '', ''],
+    rate: ['', '', ''],
+    salary: ['', '', ''],
+    repay: ['', '', ''],
+    planB: ['现职/中小厂/私活', '', '']
+  },
+  apply: []
+};
+
+const TIMELINE = [
+  { time: '2026.7—2027.8', you: '申请+语言+材料；每天刷题；1–2 作品集；现职不离', hire: '2027 届补录；2028 届暑期实习', pri: '主战场', cls: 'red' },
+  { time: '2027.9—12', you: '上课+每天投递；笔试面试', hire: '2028 届秋招高峰', pri: '高', cls: 'red' },
+  { time: '2028.1—2', you: '复盘秋招；补实习/项目', hire: '补录、春招提前批', pri: '中', cls: 'warn' },
+  { time: '2028.3—5', you: '论文+春招', hire: '2028 届春招', pri: '中', cls: 'warn' },
+  { time: '2028.6—8', you: '答辩；留服认证；入职', hire: '末轮补录', pri: '高', cls: 'red' },
+  { time: '2028.9+', you: '可延毕；IANG；社招', hire: '2029 届秋招 / Plan B', pri: '备选', cls: '' }
+];
+
+const GRAD_ROWS = [
+  ['2028.7', '2028 届', '27 秋 + 28 春 + 补录', '早毕业早入职；秋招压力集中一轮'],
+  ['2028.10—11', '2028 或 2029 届', '27 秋 + 28 春 + 可能 28 秋(2029届)', '未上岸时延毕换届'],
+  ['延毕 ~6 月', '视 JD 或 2029 届', '多一轮 28.9 秋招 + 实习', '用时间换实习与第二次秋招']
+];
+
+const QUESTIONS = `1. 你 / 你朋友读的是一年授课硕还是研究型/联培？毕业是几月？
+2. 入学后几个月拿到内地 offer？走秋招还是春招/延毕？
+3. 本科或硕士前有没有全职工作经历？校招网申有没有被卡？
+4. 硕士在读期间有没有国内实习缴社保？
+5. 毕业月份能不能选？有没有人选 10–11 月毕业多打一轮秋招？
+6. 回头望，最值得提前 6 个月做的事是什么？`;
+
+const ROI_ROWS = [
+  ['总花费（学费+生活+申请）', 'cost'],
+  ['贷款金额', 'loan'],
+  ['年利率 / 月还款', 'rate'],
+  ['目标税前月薪（底线）', 'salary'],
+  ['多久还清贷款', 'repay'],
+  ['若校招失败 Plan B', 'planB']
+];
+
+const TODO_GAP_LABELS = {
+  schools: '定 3–5 校 + HCI/CS 优先级',
+  lang: '语言考试（见下方日期/分数）',
+  leetcode: '刷题连续天数（目标 ≥90）',
+  p1: '项目 1 可写进简历',
+  p2: '项目 2（18questions / 现职产品化）',
+  refs: '推荐信已联系',
+  loan: '与父亲财务结论明确',
+  alumni: '问大可 + 1 个授课硕校友'
+};
+
+const TODO_SCHOOL_LABELS = {
+  resume: '9 月：简历定稿；注册校招账号；开投递记录表',
+  autumn: '10–12 月：秋招主投；笔试练熟',
+  winter: '1–2 月：复盘；远程实习或开源',
+  spring: '3–5 月：春招；论文不拖最后一周',
+  cert: '毕业前：留服认证齐；确认无职工社保',
+  offer: 'Offer 后：比对薪资 vs 还贷能力'
+};
+
+let state = loadState();
+let saveTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return mergeDeep(structuredClone(DEFAULTS), JSON.parse(raw));
+  } catch (e) { console.warn(e); }
+  return structuredClone(DEFAULTS);
+}
+
+function mergeDeep(base, patch) {
+  for (const k of Object.keys(patch)) {
+    if (patch[k] && typeof patch[k] === 'object' && !Array.isArray(patch[k])) {
+      base[k] = base[k] || {};
+      mergeDeep(base[k], patch[k]);
+    } else {
+      base[k] = patch[k];
+    }
+  }
+  return base;
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById('saveHint');
+    const now = new Date();
+    el.textContent = '已保存 ' + now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }, 400);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+}
+
+function renderTimeline() {
+  document.getElementById('timeline').innerHTML = TIMELINE.map(t => `
+    <div class="timeline-item">
+      <div><span class="tag ${t.cls}">${esc(t.time)}</span></div>
+      <div>
+        <div><strong>你：</strong>${esc(t.you)}</div>
+        <div style="color:var(--text-dim);margin-top:4px"><strong>校招：</strong>${esc(t.hire)} · ${esc(t.pri)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderGradChecks() {
+  const el = document.getElementById('gradMonthChecks');
+  el.innerHTML = `
+    <label class="check-item"><input type="checkbox" data-gm="m7" ${state.gradMonths.m7?'checked':''}> 7 月</label>
+    <label class="check-item"><input type="checkbox" data-gm="m10" ${state.gradMonths.m10?'checked':''}> 10 月</label>
+    <label class="check-item"><input type="checkbox" data-gm="m11" ${state.gradMonths.m11?'checked':''}> 11 月</label>
+    <div style="flex:1;min-width:140px">
+      <label>其他</label>
+      <input type="text" data-gm-text="other" value="${esc(state.gradMonths.other)}" placeholder="其他月份">
+    </div>`;
+  el.querySelectorAll('[data-gm]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.gradMonths[cb.dataset.gm] = cb.checked;
+      scheduleSave();
+    });
+  });
+  el.querySelector('[data-gm-text]').addEventListener('input', e => {
+    state.gradMonths.other = e.target.value;
+    scheduleSave();
+  });
+}
+
+function renderGradTable() {
+  document.getElementById('gradTable').innerHTML = GRAD_ROWS.map(r => `
+    <tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+
+function renderTodos() {
+  const gap = document.getElementById('todoGap');
+  gap.innerHTML = Object.entries(TODO_GAP_LABELS).map(([k, label]) => `
+    <label class="todo-item">
+      <input type="checkbox" data-todo-gap="${k}" ${state.todosGap[k]?'checked':''}>
+      <span>${esc(label)}</span>
+    </label>`).join('');
+  gap.querySelectorAll('[data-todo-gap]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.todosGap[cb.dataset.todoGap] = cb.checked;
+      scheduleSave();
+    });
+  });
+
+  const school = document.getElementById('todoSchool');
+  school.innerHTML = Object.entries(TODO_SCHOOL_LABELS).map(([k, label]) => `
+    <label class="todo-item">
+      <input type="checkbox" data-todo-school="${k}" ${state.todosSchool[k]?'checked':''}>
+      <span>${esc(label)}</span>
+    </label>`).join('');
+  school.querySelectorAll('[data-todo-school]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.todosSchool[cb.dataset.todoSchool] = cb.checked;
+      scheduleSave();
+    });
+  });
+}
+
+function bindFields() {
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const key = el.dataset.field;
+    el.value = state.fields[key] ?? '';
+    el.addEventListener('input', () => {
+      state.fields[key] = el.value;
+      scheduleSave();
+    });
+  });
+}
+
+function renderBigtech() {
+  const body = document.getElementById('bigtechBody');
+  body.innerHTML = state.bigtech.map((row, i) => `
+    <tr data-idx="${i}">
+      <td><input type="text" value="${esc(row.company)}" data-bt="company"></td>
+      <td><input type="text" value="${esc(row.role)}" data-bt="role"></td>
+      <td class="sample">${esc(row.sample)}</td>
+      <td class="sample">${esc(row.cohort)}</td>
+      <td><input type="text" value="${esc(row.jd)}" data-bt="jd" placeholder="抄录当年 JD"></td>
+      <td><input type="text" value="${esc(row.gradMonth)}" data-bt="gradMonth"></td>
+      <td><input type="checkbox" data-bt="y28" ${row.y28?'checked':''}></td>
+      <td><input type="checkbox" data-bt="y29" ${row.y29?'checked':''}></td>
+      <td><textarea data-bt="note">${esc(row.note)}</textarea></td>
+    </tr>`).join('');
+
+  body.querySelectorAll('tr').forEach(tr => {
+    const i = +tr.dataset.idx;
+    tr.querySelectorAll('[data-bt]').forEach(el => {
+      const field = el.dataset.bt;
+      const evt = el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(evt, () => {
+        state.bigtech[i][field] = el.type === 'checkbox' ? el.checked : el.value;
+        scheduleSave();
+      });
+    });
+  });
+}
+
+function renderHci() {
+  const body = document.getElementById('hciBody');
+  const statuses = ['未投', '已投', '面中', '挂', 'offer'];
+  body.innerHTML = state.hci.map((row, i) => `
+    <tr data-idx="${i}">
+      <td><input type="text" value="${esc(row.company)}" data-hc="company"></td>
+      <td><input type="text" value="${esc(row.role)}" data-hc="role"></td>
+      <td><input type="text" value="${esc(row.jd)}" data-hc="jd"></td>
+      <td><input type="text" value="${esc(row.hci)}" data-hc="hci"></td>
+      <td><input type="text" value="${esc(row.portfolio)}" data-hc="portfolio"></td>
+      <td><select data-hc="status">${statuses.map(s => `<option ${row.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+      <td><button type="button" data-del-hci="${i}">删</button></td>
+    </tr>`).join('');
+
+  body.querySelectorAll('[data-hc]').forEach(el => {
+    const tr = el.closest('tr');
+    const i = +tr.dataset.idx;
+    el.addEventListener('change', () => {
+      state.hci[i][el.dataset.hc] = el.value;
+      scheduleSave();
+    });
+    el.addEventListener('input', () => {
+      state.hci[i][el.dataset.hc] = el.value;
+      scheduleSave();
+    });
+  });
+  body.querySelectorAll('[data-del-hci]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.hci.splice(+btn.dataset.delHci, 1);
+      renderHci();
+      scheduleSave();
+    });
+  });
+}
+
+function renderOther() {
+  const body = document.getElementById('otherBody');
+  body.innerHTML = state.other.map((row, i) => `
+    <tr data-idx="${i}">
+      <td><input type="text" value="${esc(row.type)}" data-ot="type"></td>
+      <td><input type="text" value="${esc(row.company)}" data-ot="company"></td>
+      <td><input type="text" value="${esc(row.friendly)}" data-ot="friendly"></td>
+      <td><input type="text" value="${esc(row.strict)}" data-ot="strict"></td>
+      <td><input type="text" value="${esc(row.jd)}" data-ot="jd"></td>
+      <td><input type="checkbox" data-ot="apply" ${row.apply?'checked':''}></td>
+    </tr>`).join('');
+  body.querySelectorAll('[data-ot]').forEach(el => {
+    const i = +el.closest('tr').dataset.idx;
+    const evt = el.type === 'checkbox' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      state.other[i][el.dataset.ot] = el.type === 'checkbox' ? el.checked : el.value;
+      scheduleSave();
+    });
+  });
+}
+
+function renderAlumni() {
+  document.getElementById('questionsText').textContent = QUESTIONS;
+  const body = document.getElementById('alumniBody');
+  body.innerHTML = state.alumni.map((row, i) => `
+    <tr data-idx="${i}">
+      <td><input type="text" value="${esc(row.name)}" data-al="name"></td>
+      <td><input type="text" value="${esc(row.grad)}" data-al="grad"></td>
+      <td><input type="text" value="${esc(row.job)}" data-al="job"></td>
+      <td><input type="text" value="${esc(row.start)}" data-al="start"></td>
+      <td><textarea data-al="tip">${esc(row.tip)}</textarea></td>
+      <td><button type="button" data-del-al="${i}">删</button></td>
+    </tr>`).join('');
+  body.querySelectorAll('[data-al]').forEach(el => {
+    const i = +el.closest('tr').dataset.idx;
+    el.addEventListener('input', () => {
+      state.alumni[i][el.dataset.al] = el.value;
+      scheduleSave();
+    });
+  });
+  body.querySelectorAll('[data-del-al]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.alumni.splice(+btn.dataset.delAl, 1);
+      renderAlumni();
+      scheduleSave();
+    });
+  });
+}
+
+function renderRoi() {
+  const cols = ['保守', '中性', '最坏'];
+  document.getElementById('roiBody').innerHTML = ROI_ROWS.map(([label, key]) => `
+    <tr>
+      <td>${esc(label)}</td>
+      ${cols.map((_, ci) => `
+        <td><input type="text" value="${esc(state.roi[key][ci])}" data-roi="${key}" data-ci="${ci}"></td>
+      `).join('')}
+    </tr>`).join('');
+  document.querySelectorAll('[data-roi]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.roi[el.dataset.roi][+el.dataset.ci] = el.value;
+      scheduleSave();
+    });
+  });
+}
+
+function renderApply() {
+  const body = document.getElementById('applyBody');
+  if (!state.apply.length) {
+    body.innerHTML = '<tr><td colspan="8" style="color:var(--text-dim);text-align:center;padding:20px">暂无记录，点击下方添加</td></tr>';
+    return;
+  }
+  body.innerHTML = state.apply.map((row, i) => `
+    <tr data-idx="${i}">
+      <td><input type="date" value="${esc(row.date)}" data-ap="date"></td>
+      <td><input type="text" value="${esc(row.company)}" data-ap="company"></td>
+      <td><input type="text" value="${esc(row.role)}" data-ap="role"></td>
+      <td><input type="text" value="${esc(row.cohort)}" data-ap="cohort"></td>
+      <td><input type="text" value="${esc(row.gradMonth)}" data-ap="gradMonth"></td>
+      <td><input type="text" value="${esc(row.progress)}" data-ap="progress" placeholder="网申/笔/面"></td>
+      <td><input type="text" value="${esc(row.next)}" data-ap="next"></td>
+      <td><button type="button" data-del-ap="${i}">删</button></td>
+    </tr>`).join('');
+  body.querySelectorAll('[data-ap]').forEach(el => {
+    const i = +el.closest('tr').dataset.idx;
+    const evt = el.type === 'date' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      state.apply[i][el.dataset.ap] = el.value;
+      scheduleSave();
+    });
+  });
+  body.querySelectorAll('[data-del-ap]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.apply.splice(+btn.dataset.delAp, 1);
+      renderApply();
+      scheduleSave();
+    });
+  });
+}
+
+function renderAll() {
+  renderTimeline();
+  renderGradChecks();
+  renderGradTable();
+  renderTodos();
+  bindFields();
+  renderBigtech();
+  renderHci();
+  renderOther();
+  renderAlumni();
+  renderRoi();
+  renderApply();
+}
+
+// Tabs
+document.getElementById('navTabs').addEventListener('click', e => {
+  const a = e.target.closest('a[data-tab]');
+  if (!a) return;
+  e.preventDefault();
+  document.querySelectorAll('nav.tabs a').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('section.panel').forEach(x => x.classList.remove('active'));
+  a.classList.add('active');
+  document.getElementById('panel-' + a.dataset.tab).classList.add('active');
+  history.replaceState(null, '', '#' + a.dataset.tab);
+});
+
+function initTabFromHash() {
+  const tab = location.hash.replace('#', '') || 'overview';
+  const a = document.querySelector(`nav.tabs a[data-tab="${tab}"]`);
+  if (a) a.click();
+}
+
+document.getElementById('addBigtechRow').addEventListener('click', () => {
+  state.bigtech.push({ company: '', role: '', sample: '', cohort: '', jd: '', gradMonth: '', y28: false, y29: false, note: '' });
+  renderBigtech();
+  scheduleSave();
+});
+
+document.getElementById('addHciRow').addEventListener('click', () => {
+  state.hci.push({ company: '', role: '', jd: '', hci: '', portfolio: '', status: '未投' });
+  renderHci();
+  scheduleSave();
+});
+
+document.getElementById('addAlumniRow').addEventListener('click', () => {
+  state.alumni.push({ name: '', grad: '', job: '', start: '', tip: '' });
+  renderAlumni();
+  scheduleSave();
+});
+
+document.getElementById('addApplyRow').addEventListener('click', () => {
+  state.apply.push({ date: '', company: '', role: '', cohort: '', gradMonth: '', progress: '', next: '' });
+  renderApply();
+  scheduleSave();
+});
+
+document.getElementById('copyQuestions').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(QUESTIONS);
+    document.getElementById('copyQuestions').textContent = '已复制';
+    setTimeout(() => { document.getElementById('copyQuestions').textContent = '复制问题单'; }, 2000);
+  } catch {
+    alert('复制失败，请手动选择文本复制');
+  }
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'hk-campus-tracker-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('importBtn').addEventListener('click', () => {
+  document.getElementById('importFile').click();
+});
+
+document.getElementById('importFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      state = mergeDeep(structuredClone(DEFAULTS), JSON.parse(reader.result));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      alert('导入成功');
+    } catch {
+      alert('JSON 格式无效');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  if (!confirm('确定清空所有已填数据？建议先导出备份。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = structuredClone(DEFAULTS);
+  renderAll();
+});
+
+renderAll();
+initTabFromHash();
+</script>
+</body>
+</html>
